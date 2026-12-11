@@ -169,13 +169,13 @@ otbn_tvla_sim_test(
     },
     num_experiments = 5000,
     random_background_secrets = {
-        "k0_io,k1_io": "scalar_blind:64:0:0xaa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7",
+        "k0_io,k1_io": "scalar_blind:64:0:0xffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52973",
     },
     t_threshold = "7.0",
     tags = ["manual"],
     target = ":run_p384_short",
     tvla_secrets = {
-        "d0_io,d1_io": "additive:64:0x112233445566778899aabbccddeeff00112233445566778899aabbccddeeff00:0xaa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7",
+        "d0_io,d1_io": "additive:64:0x112233445566778899aabbccddeeff00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff00:0xffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52973",
     },
 )
 
@@ -230,13 +230,14 @@ otbn_sim_test(
     name = "run_rsa_short",
     srcs = [
         ":modexp_short_s",
-        "//sw/otbn/crypto:div.s",
+        "//sw/otbn/crypto:div_word.s",
         "//sw/otbn/crypto:gcd.s",
         "//sw/otbn/crypto:montmul.s",
         "//sw/otbn/crypto:mul.s",
         "//sw/otbn/crypto:rsa_keygen.s",
         "//sw/otbn/crypto:rsa_modinv_f4.s",
         "//sw/otbn/crypto:rsa_primality.s",
+        "//sw/otbn/crypto:rsa_sieve.s",
         "//sw/otbn/crypto:run_rsa.s",
         "//sw/otbn/crypto:run_rsa_mem.s",
     ],

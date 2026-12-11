@@ -68,6 +68,8 @@ module earlgrey_pd_main #(
   // parameters for rstmgr
   parameter bit SecRstmgrCheck = 1'b1,
   parameter int SecRstmgrMaxSyncDelay = 2,
+  // parameters for pinmux
+  parameter pinmux_pkg::target_cfg_t PinmuxTargetCfg = pinmux_pkg::DefaultTargetCfg,
   // parameters for rram_ctrl
   parameter bit SecRramCtrlScrambleEn = 1,
   parameter int RramCtrlWrFifoDepth = 4,
@@ -332,7 +334,7 @@ module earlgrey_pd_main #(
   localparam int SramCtrlMetaOutstanding = 2;
 
   // Signals
-  logic [105:0] mio_p2d;
+  logic [101:0] mio_p2d;
   logic [115:0] mio_d2p;
   logic [115:0] mio_en_d2p;
   logic [1:0] dio_p2d;
@@ -2095,13 +2097,16 @@ module earlgrey_pd_main #(
     .tl_o(clkmgr_tl_rsp)
   );
 
-  pinmux_part_secondary u_pinmux_part_secondary (
+  pinmux_part_secondary #(
+    .TargetCfg(PinmuxTargetCfg)
+  ) u_pinmux_part_secondary (
     // Clock and reset connections
     .clk_i(clkmgr_clocks.clk_io_div4_powerup),
     .rst_ni(rstmgr_resets.rst_lc_io_div4_n),
 
 
     // Inter-module signals
+    .lc_boundary_scan_en_i(lc_ctrl_lc_dft_en),
     .p2s_i(pinmux_p2s_i),
     .s2p_o(pinmux_s2p_o),
 
@@ -3532,7 +3537,9 @@ module earlgrey_pd_main #(
   assign cio_i3c0_scl_p2d = mio_p2d[MioInI3c0Scl];
   assign cio_i3c0_sda_p2d = mio_p2d[MioInI3c0Sda];
   assign cio_i3c1_scl_p2d = mio_p2d[MioInI3c1Scl];
+  assign cio_i3c1_rstdet_scl_p2d = mio_p2d[MioInI3c1Scl];
   assign cio_i3c1_sda_p2d = mio_p2d[MioInI3c1Sda];
+  assign cio_i3c1_rstdet_sda_p2d = mio_p2d[MioInI3c1Sda];
   assign cio_usbdev_sense_p2d = mio_p2d[MioInUsbdevSense];
   assign cio_spi_device_sck_p2d = mio_p2d[MioInSpiDeviceSck];
   assign cio_spi_device_csb_p2d = mio_p2d[MioInSpiDeviceCsb];
@@ -3541,14 +3548,10 @@ module earlgrey_pd_main #(
   assign cio_uart1_rx_p2d = mio_p2d[MioInUart1Rx];
   assign cio_uart2_rx_p2d = mio_p2d[MioInUart2Rx];
   assign cio_uart3_rx_p2d = mio_p2d[MioInUart3Rx];
-  assign cio_i3c1_rstdet_scl_p2d = mio_p2d[MioInI3c1RstdetScl];
-  assign cio_i3c1_rstdet_sda_p2d = mio_p2d[MioInI3c1RstdetSda];
   logic unused_mio_p2d;
   assign unused_mio_p2d = ^{
     mio_p2d[MioInSysrstCtrlEcRstL],
     mio_p2d[MioInSysrstCtrlFlashWpL],
-    mio_p2d[MioInI3c0RstdetScl],
-    mio_p2d[MioInI3c0RstdetSda],
     mio_p2d[MioInSysrstCtrlAcPresent],
     mio_p2d[MioInSysrstCtrlKey0In],
     mio_p2d[MioInSysrstCtrlKey1In],

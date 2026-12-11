@@ -5967,6 +5967,7 @@
           name: TargetCfg
           desc: Target specific pinmux configuration.
           type: pinmux_pkg::target_cfg_t
+          partition: both
           default: pinmux_pkg::DefaultTargetCfg
           local: "false"
           expose: "true"
@@ -6437,6 +6438,25 @@
           index: -1
           external: true
           conn_type: false
+        }
+        {
+          name: lc_boundary_scan_en
+          desc:
+            '''
+            Life cycle qualifier of the boundary scan bypass enables.
+            Should be connected to the life cycle DFT enable.
+            '''
+          struct: lc_tx
+          package: lc_ctrl_pkg
+          type: uni
+          act: rcv
+          width: 1
+          default: lc_ctrl_pkg::Off
+          partition: secondary
+          inst_name: pinmux
+          domain: Main
+          top_signame: lc_ctrl_lc_dft_en
+          index: -1
         }
         {
           name: p2s
@@ -13760,6 +13780,7 @@
       lc_ctrl.lc_dft_en:
       [
         pinmux.lc_dft_en
+        pinmux.lc_boundary_scan_en
         ast.lc_dft_en
         pwrmgr.lc_dft_en
         rv_dm.lc_dft_en
@@ -16800,6 +16821,7 @@
         bank: VIOA
         connection: muxed
         desc: SPI device chip select
+        wakeup: true
         idx: 11
         port_type: inout
       }
@@ -16809,6 +16831,7 @@
         bank: VIOA
         connection: muxed
         desc: Muxed IO pad
+        wakeup: true
         idx: 12
         port_type: inout
       }
@@ -16827,6 +16850,7 @@
         bank: VIOA
         connection: muxed
         desc: Muxed IO pad
+        wakeup: true
         port_type: `INOUT_AI
         idx: 14
       }
@@ -16836,6 +16860,7 @@
         bank: VIOA
         connection: muxed
         desc: Muxed IO pad
+        wakeup: true
         port_type: `INOUT_AO
         idx: 15
       }
@@ -16872,6 +16897,7 @@
         bank: VIOA
         connection: muxed
         desc: Muxed IO pad
+        wakeup: true
         idx: 19
         port_type: inout
       }
@@ -16881,6 +16907,7 @@
         bank: VIOA
         connection: muxed
         desc: Muxed IO pad
+        wakeup: true
         idx: 20
         port_type: inout
       }
@@ -16944,6 +16971,7 @@
         bank: VIOB
         connection: muxed
         desc: Muxed IO pad
+        wakeup: true
         idx: 27
         port_type: inout
       }
@@ -17034,6 +17062,7 @@
         bank: VCC
         connection: muxed
         desc: Muxed IO pad
+        wakeup: true
         idx: 37
         port_type: inout
       }
@@ -17070,6 +17099,7 @@
         bank: VCC
         connection: muxed
         desc: Muxed IO pad
+        wakeup: true
         idx: 41
         port_type: inout
       }
@@ -17120,6 +17150,7 @@
         bank: VCC
         connection: muxed
         desc: Muxed IO pad
+        wakeup: true
         idx: 46
         port_type: inout
       }
@@ -17129,6 +17160,7 @@
         bank: VCC
         connection: muxed
         desc: Muxed IO pad
+        wakeup: true
         idx: 47
         port_type: inout
       }
@@ -17147,6 +17179,7 @@
         bank: VCC
         connection: muxed
         desc: Muxed IO pad
+        wakeup: true
         idx: 49
         port_type: inout
       }
@@ -17236,6 +17269,7 @@
         bank: VCC
         connection: muxed
         desc: Muxed IO pad
+        wakeup: true
         idx: 58
         port_type: inout
       }
@@ -17269,6 +17303,7 @@
         connection: manual
         pads: []
         desc: ""
+        wakeup: true
         attr: BidirStd
       }
       {
@@ -17277,6 +17312,7 @@
         connection: manual
         pads: []
         desc: ""
+        wakeup: true
         attr: BidirStd
       }
       {
@@ -18454,6 +18490,7 @@
           IOB11
           IOR12
         ]
+        follower: i3c0.rstdet_scl
         desc: ""
         attr: ""
       }
@@ -18467,6 +18504,7 @@
           IOB12
           IOR13
         ]
+        follower: i3c0.rstdet_sda
         desc: ""
         attr: ""
       }
@@ -18484,32 +18522,6 @@
         attr: ""
       }
       {
-        instance: i3c0
-        port: rstdet_scl
-        connection: muxed
-        pads:
-        [
-          IOA8
-          IOB11
-          IOR12
-        ]
-        desc: ""
-        attr: ""
-      }
-      {
-        instance: i3c0
-        port: rstdet_sda
-        connection: muxed
-        pads:
-        [
-          IOA7
-          IOB12
-          IOR13
-        ]
-        desc: ""
-        attr: ""
-      }
-      {
         instance: i3c1
         port: scl
         connection: muxed
@@ -18519,6 +18531,7 @@
           IOB11
           IOR10
         ]
+        follower: i3c1.rstdet_scl
         desc: ""
         attr: ""
       }
@@ -18532,6 +18545,7 @@
           IOB12
           IOR11
         ]
+        follower: i3c1.rstdet_sda
         desc: ""
         attr: ""
       }
@@ -18544,32 +18558,6 @@
           IOB7
           IOB10
           IOR2
-        ]
-        desc: ""
-        attr: ""
-      }
-      {
-        instance: i3c1
-        port: rstdet_scl
-        connection: muxed
-        pads:
-        [
-          IOB9
-          IOB11
-          IOR10
-        ]
-        desc: ""
-        attr: ""
-      }
-      {
-        instance: i3c1
-        port: rstdet_sda
-        connection: muxed
-        pads:
-        [
-          IOB10
-          IOB12
-          IOR11
         ]
         desc: ""
         attr: ""
@@ -18824,6 +18812,7 @@
     enable_usb_wakeup: true
     enable_strap_sampling: true
     enable_rram_tap: true
+    enable_boundary_scan_bypass: true
     ios:
     [
       {
@@ -18835,6 +18824,7 @@
         attr: BidirStd
         connection: manual
         desc: ""
+        wakeup: true
         domain: Main
         glob_idx: 0
       }
@@ -18847,6 +18837,7 @@
         attr: BidirStd
         connection: manual
         desc: ""
+        wakeup: true
         domain: Main
         glob_idx: 1
       }
@@ -20117,6 +20108,8 @@
         connection: muxed
         desc: ""
         domain: Main
+        follower: i3c0_rstdet_scl
+        follower_domain: Aon
         glob_idx: 82
       }
       {
@@ -20134,6 +20127,8 @@
         connection: muxed
         desc: ""
         domain: Main
+        follower: i3c0_rstdet_sda
+        follower_domain: Aon
         glob_idx: 83
       }
       {
@@ -20151,6 +20146,8 @@
         connection: muxed
         desc: ""
         domain: Main
+        follower: i3c1_rstdet_scl
+        follower_domain: Main
         glob_idx: 84
       }
       {
@@ -20168,6 +20165,8 @@
         connection: muxed
         desc: ""
         domain: Main
+        follower: i3c1_rstdet_sda
+        follower_domain: Main
         glob_idx: 85
       }
       {
@@ -20335,78 +20334,6 @@
         glob_idx: 95
       }
       {
-        name: i3c0_rstdet_scl
-        width: 1
-        type: input
-        partition: secondary
-        idx: -1
-        pads:
-        [
-          IOA8
-          IOB11
-          IOR12
-        ]
-        attr: ""
-        connection: muxed
-        desc: ""
-        domain: Aon
-        glob_idx: 96
-      }
-      {
-        name: i3c0_rstdet_sda
-        width: 1
-        type: input
-        partition: secondary
-        idx: -1
-        pads:
-        [
-          IOA7
-          IOB12
-          IOR13
-        ]
-        attr: ""
-        connection: muxed
-        desc: ""
-        domain: Aon
-        glob_idx: 97
-      }
-      {
-        name: i3c1_rstdet_scl
-        width: 1
-        type: input
-        partition: secondary
-        idx: -1
-        pads:
-        [
-          IOB9
-          IOB11
-          IOR10
-        ]
-        attr: ""
-        connection: muxed
-        desc: ""
-        domain: Main
-        glob_idx: 98
-      }
-      {
-        name: i3c1_rstdet_sda
-        width: 1
-        type: input
-        partition: secondary
-        idx: -1
-        pads:
-        [
-          IOB10
-          IOB12
-          IOR11
-        ]
-        attr: ""
-        connection: muxed
-        desc: ""
-        domain: Main
-        glob_idx: 99
-      }
-      {
         name: sysrst_ctrl_ac_present
         width: 1
         type: input
@@ -20419,7 +20346,7 @@
         connection: muxed
         desc: ""
         domain: Aon
-        glob_idx: 100
+        glob_idx: 96
       }
       {
         name: sysrst_ctrl_key0_in
@@ -20434,7 +20361,7 @@
         connection: muxed
         desc: ""
         domain: Aon
-        glob_idx: 101
+        glob_idx: 97
       }
       {
         name: sysrst_ctrl_key1_in
@@ -20449,7 +20376,7 @@
         connection: muxed
         desc: ""
         domain: Aon
-        glob_idx: 102
+        glob_idx: 98
       }
       {
         name: sysrst_ctrl_key2_in
@@ -20464,7 +20391,7 @@
         connection: muxed
         desc: ""
         domain: Aon
-        glob_idx: 103
+        glob_idx: 99
       }
       {
         name: sysrst_ctrl_pwrb_in
@@ -20479,7 +20406,7 @@
         connection: muxed
         desc: ""
         domain: Aon
-        glob_idx: 104
+        glob_idx: 100
       }
       {
         name: sysrst_ctrl_lid_open
@@ -20494,7 +20421,7 @@
         connection: muxed
         desc: ""
         domain: Aon
-        glob_idx: 105
+        glob_idx: 101
       }
       {
         name: spi_host0_sck
@@ -20942,7 +20869,7 @@
       muxed:
       {
         inouts: 88
-        inputs: 18
+        inputs: 14
         outputs: 28
         pads: 61
       }
@@ -30549,6 +30476,25 @@
         index: -1
         external: true
         conn_type: false
+      }
+      {
+        name: lc_boundary_scan_en
+        desc:
+          '''
+          Life cycle qualifier of the boundary scan bypass enables.
+          Should be connected to the life cycle DFT enable.
+          '''
+        struct: lc_tx
+        package: lc_ctrl_pkg
+        type: uni
+        act: rcv
+        width: 1
+        default: lc_ctrl_pkg::Off
+        partition: secondary
+        inst_name: pinmux
+        domain: Main
+        top_signame: lc_ctrl_lc_dft_en
+        index: -1
       }
       {
         name: p2s
